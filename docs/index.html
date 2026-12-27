@@ -44,7 +44,7 @@
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms</a>
         <a href="https://creovoai-puneet.github.io/">All Apps</a>
-        <a href="mailto:Ghaintyaar5@gmail.com">Support</a>
+        <a href="#feedback">Support</a>
       </nav>
     </header>
 
@@ -78,16 +78,16 @@
       </div>
     </section>
 
-    <section class="card" style="margin-top:20px;">
+    <section id="feedback" class="card" style="margin-top:20px;">
       <h3 style="margin-bottom:10px;">Send Honest Feedback or Review</h3>
-      <form id="vyroFbForm" style="display:grid;gap:10px;">
-        <div style="display:grid;grid-template-columns:1fr 120px;gap:10px;">
-          <input id="vfName" required minlength="2" maxlength="70" placeholder="Your Name" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;" />
-          <select id="vfStars" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;">
+      <form id="vyroFbForm" style="display:grid;gap:10px;width:100%;min-width:0;">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;width:100%;min-width:0;">
+          <input id="vfName" required minlength="2" maxlength="70" placeholder="Your Name" style="width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;" />
+          <select id="vfStars" style="width:100%;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;">
             <option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option>
           </select>
         </div>
-        <textarea id="vfText" required minlength="5" maxlength="1000" placeholder="Share honest feedback about VYRO..." style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;min-height:76px;"></textarea>
+        <textarea id="vfText" required minlength="5" maxlength="1000" placeholder="Share honest feedback about VYRO..." style="width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0d12;color:var(--ink);font:inherit;min-height:76px;"></textarea>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <button type="submit" class="btn btn-primary" id="vfBtn" style="border:0;cursor:pointer;">Post Review Online</button>
           <a class="btn btn-sec" id="vfGmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=Ghaintyaar5@gmail.com&su=VYRO%20Feedback">Open Gmail Web ↗</a>
@@ -97,7 +97,7 @@
     </section>
 
     <footer>
-      <div>&copy; 2026 VYRO &bull; Developer: Puneet &bull; Support: <a href="mailto:Ghaintyaar5@gmail.com">Ghaintyaar5@gmail.com</a></div>
+      <div>&copy; 2026 VYRO &bull; Developer: Puneet &bull; Support: <a target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to=Ghaintyaar5@gmail.com&su=VYRO%20Support">Ghaintyaar5@gmail.com</a></div>
       <div><a href="./privacy.html">Privacy</a> &bull; <a href="./terms.html">Terms</a> &bull; <a href="https://creovoai-puneet.github.io/">Master Hub</a></div>
     </footer>
   </div>
