@@ -1,6 +1,6 @@
 # VYRO — Google Play Store Listing Assets
 
-**Developer Display Name:** Puneet Takkar  
+**Developer Display Name:** Puneet  
 **Application ID:** `com.vyro.video`  
 **Version:** `1.0` (`versionCode = 1`)  
 **Target SDK:** 37 | **Min SDK:** 24  
@@ -33,7 +33,7 @@
   HONEST PLATFORM NOTES
   VYRO never generates fake views, fake subscribers, or simulated payouts. Advertising revenue and creator withdrawals only become active once verified server-side payouts are received.
 
-  Developed by Puneet Takkar.
+  Developed by Puneet.
   ```
 
 - **Release Notes (v1.0.0):**

@@ -1,6 +1,6 @@
 # VYRO Production Release & External Setup Checklist
 
-Developer: **Puneet Takkar** | Package: **`com.vyro.video`** | Firebase Project: **`gen-lang-client-0516669493`**
+Developer: **Puneet** | Package: **`com.vyro.video`** | Firebase Project: **`gen-lang-client-0516669493`**
 
 ---
 

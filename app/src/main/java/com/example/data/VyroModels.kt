@@ -13,7 +13,7 @@ sealed interface UiState<out T> {
 }
 
 object VyroConstants {
-    const val DEVELOPER_NAME = "Puneet Takkar"
+    const val DEVELOPER_NAME = "Puneet"
     const val APP_NAME = "VYRO"
     const val CREATOR_SHARE_PERCENT = 70
     const val PLATFORM_SHARE_PERCENT = 30

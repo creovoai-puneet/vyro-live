@@ -1,6 +1,6 @@
 {
   "name": "VYRO",
-  "description": "Global video sharing and streaming platform by Puneet Takkar with Media3 playback, Shorts, creator channels, Creator Studio, monetization tracking, and Firebase backend.",
+  "description": "Global video sharing and streaming platform by Puneet with Media3 playback, Shorts, creator channels, Creator Studio, monetization tracking, and Firebase backend.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

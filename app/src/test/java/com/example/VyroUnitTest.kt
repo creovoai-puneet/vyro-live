@@ -120,7 +120,7 @@ class VyroUnitTest {
 
     @Test
     fun platformConstants_matchProductSpec() {
-        assertEquals("Puneet Takkar", VyroConstants.DEVELOPER_NAME)
+        assertEquals("Puneet", VyroConstants.DEVELOPER_NAME)
         assertEquals(70, VyroConstants.CREATOR_SHARE_PERCENT)
         assertEquals(30, VyroConstants.PLATFORM_SHARE_PERCENT)
         assertEquals(11, VyroConstants.CATEGORIES.size)

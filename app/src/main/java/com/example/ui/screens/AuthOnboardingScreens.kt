@@ -115,7 +115,7 @@ fun VyroSplashScreen(onFinished: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "by Puneet Takkar",
+                    text = "by Puneet",
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.45f),
                 )
@@ -356,7 +356,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Global Video Sharing & Streaming • by Puneet Takkar",
+                text = "Global Video Sharing & Streaming • by Puneet",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.White.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center,

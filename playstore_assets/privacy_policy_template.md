@@ -3,7 +3,7 @@
 > **Important:** Host a published HTTPS version of this policy on your own domain before submitting to Google Play, and replace bracketed placeholders (`Ghaintyaar5@gmail.com`, `December 27, 2026`, `India`).
 
 **Effective Date:** `December 27, 2026`  
-**Developer:** Puneet Takkar  
+**Developer:** Puneet  
 **App:** VYRO (`com.vyro.video`)  
 **Contact:** `Ghaintyaar5@gmail.com`
 

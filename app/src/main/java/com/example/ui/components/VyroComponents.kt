@@ -143,7 +143,7 @@ fun VyroWordmark(
             )
             if (showSubtitle) {
                 Text(
-                    text = "by Puneet Takkar",
+                    text = "by Puneet",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
