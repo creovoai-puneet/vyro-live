@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VYRO</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_upload">Subir</string>
+    <string name="nav_subscriptions">Subs</string>
+    <string name="nav_you">Tú</string>
+    <string name="sign_in_google">Continuar con Google</string>
+    <string name="search_hint">Buscar videos, Shorts, canales</string>
+    <string name="creator_studio">Estudio de creador</string>
+    <string name="monetization">Monetización</string>
+    <string name="subscribe">Suscribirse</string>
+    <string name="subscribed">Suscrito</string>
+</resources>

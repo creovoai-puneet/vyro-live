@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">VYRO</string>
+    <string name="developer_credit">by Puneet Takkar</string>
+    <string name="tagline">Stream, create, and reach the world.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_subscriptions">Subs</string>
+    <string name="nav_you">You</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="search_hint">Search videos, Shorts, channels</string>
+    <string name="creator_studio">Creator Studio</string>
+    <string name="monetization">Monetization</string>
+    <string name="premium">VYRO Premium</string>
+    <string name="empty_videos_title">No videos published yet</string>
+    <string name="empty_videos_body">Be the first creator on VYRO to publish a video or link an HTTPS stream.</string>
+    <string name="empty_shorts_title">No Shorts available yet</string>
+    <string name="empty_shorts_body">Upload a vertical Short or link an HTTPS video stream to start the feed.</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="subscribed">Subscribed</string>
+    <string name="watch_later">Watch Later</string>
+    <string name="watch_history">Watch History</string>
+    <string name="playlists">Playlists</string>
+    <string name="notifications">Notifications</string>
+    <string name="legal_safety">Legal &amp; Safety</string>
+    <string name="admin_moderation">Admin &amp; Moderation</string>
+    <string name="infrastructure">Streaming &amp; Ads Setup</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry">Retry</string>
+</resources>

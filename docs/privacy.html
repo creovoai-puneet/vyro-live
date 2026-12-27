@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — VYRO (com.vyro.video)</title>
+  <style>
+    body { margin: 0; font-family: "Inter", -apple-system, sans-serif; background: #0c0d12; color: #f5f7ff; line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: #7dd3fc; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-top: 26px; }
+    p, li { color: #b8bfd6; font-size: 14.5px; }
+    .card { background: #151722; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 24px; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid rgba(255,255,255,0.12); padding: 8px; text-align: left; }
+    th { color: #fff; background: rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; Back to VYRO</a></p>
+    <div class="card">
+      <h1>VYRO Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 27, 2026 &bull; <strong>Developer:</strong> Puneet Takkar &bull; <strong>App:</strong> VYRO (<code>com.vyro.video</code>) &bull; <strong>Contact:</strong> <a href="mailto:Ghaintyaar5@gmail.com">Ghaintyaar5@gmail.com</a></p>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Account Info:</strong> Google user ID, display name, email address, and profile photo via Android Credential Manager &amp; Firebase Authentication.</li>
+        <li><strong>User Content:</strong> Videos, Shorts, thumbnails, titles, descriptions, comments, playlists, channel avatars, and banners you choose to upload.</li>
+        <li><strong>App Activity:</strong> Views, likes/dislikes, subscriptions, watch history, search history, and safety/copyright reports in Cloud Firestore.</li>
+        <li><strong>Optional Monetization &amp; Payout Profile:</strong> Payout type (Bank/UPI), holder name, country, and masked account reference in an owner-only subcollection.</li>
+        <li><strong>Zero-Permission Media Picker:</strong> Only accesses the specific photos/videos you explicitly select.</li>
+      </ul>
+
+      <h2>2. Payments &amp; Advertising</h2>
+      <p><strong>VYRO Premium</strong> subscriptions use official <strong>Google Play Billing v7</strong> (<code>vyro_premium_monthly</code>). Payment cards and billing details are handled strictly by Google Play — VYRO never stores card numbers or UPI PINs. Test mode and test ad units are disabled in production builds. We do not sell personal data.</p>
+
+      <h2>3. Security &amp; Encryption</h2>
+      <p>All traffic uses HTTPS (<code>usesCleartextTraffic="false"</code>). Private videos and payout profiles are restricted by owner-only Firestore &amp; Storage security rules.</p>
+
+      <h2>4. Data Deletion</h2>
+      <p>Delete your profile/channel metadata inside the app under <strong>Legal &amp; Safety &rarr; Delete Account Data</strong>, delete videos from <strong>Creator Studio</strong>, or email <a href="mailto:Ghaintyaar5@gmail.com">Ghaintyaar5@gmail.com</a> for full deletion of Firebase Auth and stored media records.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>VYRO is not directed at children under 13 (or the minimum age required in India / your jurisdiction).</p>
+
+      <h2>6. Data Safety Summary</h2>
+      <table>
+        <tr><th>Data Type</th><th>Collected</th><th>Shared</th><th>Encrypted</th><th>Deletable</th></tr>
+        <tr><td>Name, Email, User ID</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>User Videos &amp; Photos</td><td>Yes</td><td>Public only</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>App Interactions</td><td>Yes</td><td>Public counts</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Payout Info (Optional)</td><td>Optional</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

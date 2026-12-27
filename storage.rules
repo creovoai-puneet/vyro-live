@@ -1,0 +1,85 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isValidSegment(seg) {
+      return seg is string &&
+             seg.size() >= 1 &&
+             seg.size() <= 128 &&
+             seg.matches('^[a-zA-Z0-9._\\-]+$');
+    }
+
+    function isVideoUpload() {
+      return request.resource != null &&
+             request.resource.contentType.matches('video/(mp4|webm|quicktime|x-matroska|mkv|3gpp|mpeg)') &&
+             request.resource.size > 0 &&
+             request.resource.size <= 250 * 1024 * 1024;
+    }
+
+    function isImageUpload() {
+      return request.resource != null &&
+             request.resource.contentType.matches('image/(jpeg|jpg|png|webp|gif|heic|heif)') &&
+             request.resource.size > 0 &&
+             request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    // Public videos: readable by authenticated users, writable/deletable only by owner
+    match /public/videos/{ownerId}/{videoId}/{fileName} {
+      allow read: if isSignedIn() && isValidSegment(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isVideoUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    // Public thumbnails: readable by authenticated users, writable/deletable only by owner
+    match /public/thumbnails/{ownerId}/{videoId}/{fileName} {
+      allow read: if isSignedIn() && isValidSegment(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isImageUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    // Private videos & thumbnails: strictly owner-only (zero public access)
+    match /private/videos/{ownerId}/{videoId}/{fileName} {
+      allow read: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isVideoUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    match /private/thumbnails/{ownerId}/{videoId}/{fileName} {
+      allow read: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isImageUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    // Unlisted videos & thumbnails: owner-only SDK list/read; sharing requires tokenized download URL
+    match /unlisted/videos/{ownerId}/{videoId}/{fileName} {
+      allow read: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isVideoUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    match /unlisted/thumbnails/{ownerId}/{videoId}/{fileName} {
+      allow read: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName) && isImageUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(videoId) && isValidSegment(fileName);
+    }
+
+    // Creator channel avatars & banners: readable by authenticated users, writable/deletable only by owner
+    match /channels/{ownerId}/media/{fileName} {
+      allow read: if isSignedIn() && isValidSegment(ownerId) && isValidSegment(fileName);
+      allow create, update: if isOwner(ownerId) && isValidSegment(fileName) && isImageUpload();
+      allow delete: if isOwner(ownerId) && isValidSegment(fileName);
+    }
+  }
+}

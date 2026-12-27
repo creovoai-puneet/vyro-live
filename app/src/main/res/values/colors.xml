@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vyro_obsidian">#FF0A0A0F</color>
+    <color name="vyro_crimson">#FFFF1E42</color>
+    <color name="vyro_purple">#FF8B5CF6</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

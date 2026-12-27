@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VYRO</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_shorts">شورتس</string>
+    <string name="nav_upload">رفع</string>
+    <string name="nav_subscriptions">الاشتراكات</string>
+    <string name="nav_you">أنت</string>
+    <string name="sign_in_google">المتابعة باستخدام Google</string>
+    <string name="search_hint">ابحث عن فيديوهات أو قنوات</string>
+    <string name="creator_studio">استوديو المنشئين</string>
+    <string name="monetization">تحقيق الربح</string>
+    <string name="subscribe">اشتراك</string>
+    <string name="subscribed">مشترك</string>
+</resources>

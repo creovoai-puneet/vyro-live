@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user settings and account metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "pa", "es", "ar", "fr"] },
+        "restrictedMode": { "type": "boolean", "description": "Age-appropriate content filter preference" },
+        "darkTheme": { "type": "boolean", "description": "Dark mode UI preference" },
+        "premiumActive": { "type": "boolean", "description": "Server-verified Google Play Billing membership flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "restrictedMode", "darkTheme", "premiumActive", "createdAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel profile owned by a registered user",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "hi", "pa", "es", "ar", "fr"] },
+        "publicChannel": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "monetizationStatus": { "type": "string", "enum": ["NOT_APPLIED", "PENDING_REVIEW", "APPROVED", "REJECTED"] },
+        "subscriberCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "totalWatchMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "handle", "description", "language", "publicChannel", "verified", "monetizationStatus", "subscriberCount", "totalViews", "totalWatchMinutes", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Uploaded or stream-linked video or Short metadata",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelAvatarUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Entertainment", "Music", "Gaming", "Education", "Technology", "Sports", "Comedy", "News", "Lifestyle", "Cooking", "Travel"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE", "UNLISTED"] },
+        "videoFormat": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "processingStatus": { "type": "string", "enum": ["LOCAL_DRAFT", "AWAITING_STORAGE_UPLOAD", "PROCESSING", "PUBLISHED", "FAILED"] },
+        "tags": { "type": "array" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "storageVideoPath": { "type": "string" },
+        "storageThumbPath": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "localVideoUri": { "type": "string" },
+        "localThumbnailUri": { "type": "string" },
+        "captionText": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "language": { "type": "string", "enum": ["en", "hi", "pa", "es", "ar", "fr"] },
+        "viewCount": { "type": "integer" },
+        "likeCount": { "type": "integer" },
+        "dislikeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "channelName", "title", "description", "category", "visibility", "videoFormat", "processingStatus", "tags", "durationSec", "language", "viewCount", "likeCount", "dislikeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or reply on a video",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "videoOwnerId": { "type": "string" },
+        "videoVisibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE", "UNLISTED"] },
+        "parentCommentId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "videoOwnerId", "videoVisibility", "text", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-owned video playlist",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "videoCount", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Content moderation or copyright complaint report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["VIDEO", "CHANNEL", "COMMENT", "COPYRIGHT"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "MonetizationApplication": {
+      "title": "MonetizationApplication",
+      "description": "Creator monetization application with 70/30 revenue share",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "payoutType": { "type": "string", "enum": ["BANK", "UPI"] },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW", "APPROVED", "REJECTED"] },
+        "revenueSharePercent": { "type": "integer" },
+        "platformSharePercent": { "type": "integer" },
+        "subscriberSnapshot": { "type": "integer" },
+        "watchHoursSnapshot": { "type": "integer" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channelName", "payoutType", "status", "revenueSharePercent", "platformSharePercent", "subscriberSnapshot", "watchHoursSnapshot", "createdAt", "updatedAt"]
+    },
+    "PayoutProfile": {
+      "title": "PayoutProfile",
+      "description": "Strictly private bank or UPI payout account details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "payoutType": { "type": "string", "enum": ["BANK", "UPI"] },
+        "accountHolderName": { "type": "string" },
+        "upiId": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountLast4": { "type": "string" },
+        "ifscOrSwift": { "type": "string" },
+        "country": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "payoutType", "accountHolderName", "country", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user account profile" },
+    "/channels/{channelId}": { "schema": { "$ref": "#/entities/Channel" }, "description": "Public creator channels keyed by owner UID" },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Long videos and Shorts catalog" },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Comments and replies on videos" },
+    "/users/{userId}/playlists/{playlistId}": { "schema": { "$ref": "#/entities/Playlist" }, "description": "User playlists" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Content and copyright reports" },
+    "/monetizationApplications/{userId}": { "schema": { "$ref": "#/entities/MonetizationApplication" }, "description": "Monetization applications" },
+    "/users/{userId}/payoutProfile/{docId}": { "schema": { "$ref": "#/entities/PayoutProfile" }, "description": "Private Bank/UPI payout info" }
+  }
+}

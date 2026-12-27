@@ -1,0 +1,23 @@
+name = "vyro-b2-media"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# NO R2 binding required — NO Cloudflare billing verification or credit card needed!
+# Uses Backblaze B2 S3-compatible API with a strictly PRIVATE bucket (no card required up to 10 GB).
+
+[vars]
+# Non-secret configuration
+FIREBASE_PROJECT_ID = "gen-lang-client-0516669493"
+# Replace with your exact Backblaze B2 region shown on your bucket's Endpoint
+# (e.g. if Endpoint is s3.us-east-005.backblazeb2.com, B2_REGION = "us-east-005").
+B2_REGION = "us-east-005"
+# Replace with your exact private Backblaze B2 bucket name.
+B2_BUCKET_NAME = "vyro-media"
+# Optional: comma-separated browser origins if you ever add a web client.
+# Leave empty for Android-only traffic (no wildcard CORS on authenticated routes).
+ALLOWED_ORIGINS = ""
+
+# Required encrypted secrets (set ONLY with `wrangler secret put <NAME>`):
+#   B2_KEY_ID           -> Backblaze B2 Application Key ID (scoped to your bucket only)
+#   B2_APPLICATION_KEY  -> Backblaze B2 Application Key secret
+#   SIGNING_SECRET      -> Random 32+ byte secret for HMAC unlisted share tokens

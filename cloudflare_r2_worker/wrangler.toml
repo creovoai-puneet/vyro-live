@@ -1,0 +1,27 @@
+name = "vyro-r2-media"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Non-public R2 bucket binding for VYRO media storage.
+# Do NOT enable public r2.dev access for this bucket — private/ and unlisted/
+# prefixes must stay strictly behind Worker authorization and signed URLs.
+[[r2_buckets]]
+binding = "VYRO_MEDIA"
+bucket_name = "vyro-media"
+
+[vars]
+# Non-secret project configuration
+FIREBASE_PROJECT_ID = "gen-lang-client-0516669493"
+R2_BUCKET_NAME = "vyro-media"
+# Optional: comma-separated browser origins if you ever add a web client.
+# Leave empty for Android-only traffic (no wildcard CORS on authenticated routes).
+ALLOWED_ORIGINS = ""
+# Optional: custom HTTPS domain serving ONLY the public/ prefix via R2/Cache Rules.
+# Leave empty to serve public/ through this Worker with HTTP Range support.
+PUBLIC_MEDIA_BASE_URL = ""
+
+# Required encrypted secrets (set ONLY with `wrangler secret put <NAME>`):
+#   R2_ACCOUNT_ID        -> Cloudflare Account ID
+#   R2_ACCESS_KEY_ID     -> Scoped R2 API token Access Key ID (Object Read & Write)
+#   R2_SECRET_ACCESS_KEY -> Scoped R2 API token Secret Access Key
+#   SIGNING_SECRET       -> Random 32+ byte secret for HMAC unlisted/playback tokens

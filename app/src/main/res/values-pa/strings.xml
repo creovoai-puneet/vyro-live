@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VYRO</string>
+    <string name="nav_home">ਹੋਮ</string>
+    <string name="nav_shorts">ਸ਼ਾਰਟਸ</string>
+    <string name="nav_upload">ਅੱਪਲੋਡ</string>
+    <string name="nav_subscriptions">ਸਬਸਕ੍ਰਿਪਸ਼ਨ</string>
+    <string name="nav_you">ਤੁਸੀਂ</string>
+    <string name="sign_in_google">Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="search_hint">ਵੀਡੀਓ, ਸ਼ਾਰਟਸ, ਚੈਨਲ ਖੋਜੋ</string>
+    <string name="creator_studio">ਕ੍ਰੀਏਟਰ ਸਟੂਡੀਓ</string>
+    <string name="monetization">ਮੋਨੇਟਾਈਜ਼ੇਸ਼ਨ</string>
+    <string name="subscribe">ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ</string>
+    <string name="subscribed">ਸਬਸਕ੍ਰਾਈਬਡ</string>
+</resources>
